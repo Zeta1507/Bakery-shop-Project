@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Border Image Demo</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .box{
+            width: 350px;
+            padding: 25px;
+            margin: 25px auto;
+            text-align: center;
+            font-size: 20px;
+            background-color: white;
+            border: 20px solid transparent;
+        }
+
+        .basic{
+            border-image: linear-gradient(red, blue) 30;
+        }
+
+        .stretch{
+            border-image: linear-gradient(green, orange) 30 stretch;
+        }
+
+        .repeat{
+            border-image: linear-gradient(purple, pink) 30 round;
+        }
+
+        .content{
+            border-image: linear-gradient(black, gray) 30 repeat;
+        }
+
+        footer{
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Border Image Demonstration</h1>
+
+    <div class="box basic">
+        Basic Border Image
+    </div>
+
+    <div class="box stretch">
+        Stretched Border Image
+    </div>
+
+    <div class="box repeat">
+        Repeated Border Image
+    </div>
+
+    <div class="box content">
+        Styled Content Box with Border Image
+    </div>
+
+    <footer>
+        This is a simple footer section.
+    </footer>
+
+</body>
+</html>

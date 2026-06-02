@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart</title>
+
+<link rel="stylesheet" href="bakeryproject.css">
+
+<style>
+body{
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+main{
+    flex:1;
+}
+
+.cart-container{
+    padding:40px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    background:white;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="navdiv">
+        <div class="logo">
+            <a href="bakerydemo.html"><img src="logo.png" width="200px"></a>
+        </div>
+
+        <div class="navright">
+            <ul>
+                <li><a href="bakerydemo.html"><img src="homepng.png" width="30px"></a></li>
+                <li><a href="#"><img src="setting.png" width="30px"></a></li>
+                <li><a href="aboutus.html"><img src="about us.png" width="30px"></a></li>   
+                <li><a href="contact.html"><img src="contact us.png" width="37px"></a></li>
+            </ul>
+
+            <div class="login">
+                <a href="login page.html">
+                    <img src="loginpng.png" width="30px">
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="cart-container">
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+        <h3 id="total"></h3>
+    </div>
+</main>
+        <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-logo">
+            <h2><img src="logo.png" alt="" width="110px"></h2>
+            <p>Delicious Bakery</p>
+            <small>SINCE 1962</small>
+        </div>
+        <div class="footer-column">
+            <h4>QUICK LINKS</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">Refund Policy</a>
+        </div>
+        <div class="footer-column">
+            <h4>JOIN US</h4>
+            <a href="#">Careers</a>
+        </div>
+        <div class="footer-column">
+            <h4>MORE..</h4>
+            <a href="aboutus.html">About Us</a>
+            <a href="#">E Books</a>
+            <a href="#">Defence Bakery</a>
+            <a href="#">Outlets</a>
+            <a href="#">Blogs</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.facebook.com/"><img src="links/facebook.png" width="20px" alt=""></a>
+            <a href="https://www.instagram.com/"><img src="links/instagram.png" width="20px" alt=""></a>
+            <a href="https://www.twitter.com/"><img src="links/twitter.png" width="20px" alt=""></a>
+            <a href="https://www.linkedin.com/"><img src="links/linkedin.png" width="20px" alt=""></a>
+        </div>
+
+    </div>
+</footer>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("cartItems");
+let total = 0;
+
+if(cart.length === 0){
+    container.innerHTML = "<p>Your cart is empty</p>";
+}else{
+    cart.forEach(item => {
+        let div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            <span>${item.name}</span>
+            <span>Qty: ${item.qty}</span>
+            <span>₹${item.price * item.qty}</span>
+        `;
+
+        container.appendChild(div);
+
+        total += item.price * item.qty;
+    });
+}
+
+document.getElementById("total").innerText = "Total: ₹" + total;
+</script>
+
+</body>
+</html> 

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Occasion Special — Delicious Bakery</title>
+    <link rel="stylesheet" href="aniversry.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<div class="modal-overlay" id="product-modal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <img id="modal-img" src="" alt="">
+        <h2 id="modal-name"></h2>
+        <div class="modal-price" id="modal-price"></div>
+        <div class="modal-qty-row">
+            <button onclick="document.getElementById('modal-qty').value=Math.max(1,+document.getElementById('modal-qty').value-1)">−</button>
+            <input type="number" id="modal-qty" value="1" min="1" max="99">
+            <button onclick="document.getElementById('modal-qty').value=+document.getElementById('modal-qty').value+1">+</button>
+        </div>
+        <button class="modal-add-btn" onclick="modalAddToCart()">🛒 Add to Cart</button>
+    </div>
+</div>
+
+<nav>
+    <div class="navdiv">
+        <div class="logo"><a href="bakerydemo.html"><img src="logo.png" alt="logo" width="200px"></a></div>
+        <div class="navright">
+            <ul>
+                <li><a href="bakerydemo.html"><img src="homepng.png" alt="" width="30px"></a></li>
+                
+                <li><a href="aboutus.html"><img src="about us.png" alt="" width="30px"></a></li>
+                <li><a href="contact.html"><img src="contact us.png" alt="" width="37px"></a></li>
+            </ul>
+            <div class="login">
+                <a href="login page.html"><img src="loginpng.png" alt="" width="30px"></a>
+            </div>
+            <a href="cart.html" class="cart-nav-btn">
+                <img src="cart.png" width="30px"> <span id="cart-badge" style="display:none">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+
+        <div class="card" onclick="openModal('Red Velvet','499','assets/aniversrrycake/1 (1).jpg')">
+            <img src="assets/aniversrrycake/1 (1).jpg" alt="">
+            <p>Red Velvet</p><p><b>₹499</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Red Velvet',499,'assets/aniversrrycake/1 (1).jpg')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Pink Pearl Delight','670','assets/aniversrrycake/1 (1).webp')">
+            <img src="assets/aniversrrycake/1 (1).webp" alt="">
+            <p>Pink Pearl Delight</p><p><b>₹670</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Pink Pearl Delight',670,'assets/aniversrrycake/1 (1).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('DAD Cake','670','assets/aniversrrycake/1 (2).jpg')">
+            <img src="assets/aniversrrycake/1 (2).jpg" alt="">
+            <p>DAD</p><p><b>₹670</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('DAD Cake',670,'assets/aniversrrycake/1 (2).jpg')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Chocolaty Cake','999','assets/aniversrrycake/1 (2).webp')">
+            <img src="assets/aniversrrycake/1 (2).webp" alt="">
+            <p>Chocolaty</p><p><b>₹999</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Chocolaty Cake',999,'assets/aniversrrycake/1 (2).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('White Cream Cake','899','assets/aniversrrycake/1 (3).jpg')">
+            <img src="assets/aniversrrycake/1 (3).jpg" alt="">
+            <p>White Cream</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('White Cream Cake',899,'assets/aniversrrycake/1 (3).jpg')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('I Love Dad Cake','899','assets/aniversrrycake/1 (3).webp')">
+            <img src="assets/aniversrrycake/1 (3).webp" alt="">
+            <p>I Love Dad</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('I Love Dad Cake',899,'assets/aniversrrycake/1 (3).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Floral Wedding Dream','899','assets/aniversrrycake/1 (4).webp')">
+            <img src="assets/aniversrrycake/1 (4).webp" alt="">
+            <p>Floral Wedding Dream</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Floral Wedding Dream',899,'assets/aniversrrycake/1 (4).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Dark Fantasy','899','assets/aniversrrycake/1 (5).webp')">
+            <img src="assets/aniversrrycake/1 (5).webp" alt="">
+            <p>Dark Fantasy</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Dark Fantasy',899,'assets/aniversrrycake/1 (5).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Black Forest','899','assets/aniversrrycake/1 (6).webp')">
+            <img src="assets/aniversrrycake/1 (6).webp" alt="">
+            <p>Black Forest</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Black Forest',899,'assets/aniversrrycake/1 (6).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Tough Guy Cake','899','assets/aniversrrycake/1 (7).webp')">
+            <img src="assets/aniversrrycake/1 (7).webp" alt="">
+            <p>Tough Guy</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Tough Guy Cake',899,'assets/aniversrrycake/1 (7).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('White Cream Special','899','assets/aniversrrycake/1 (8).webp')">
+            <img src="assets/aniversrrycake/1 (8).webp" alt="">
+            <p>White Cream Special</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('White Cream Special',899,'assets/aniversrrycake/1 (8).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Love Silhouette Cake','899','assets/aniversrrycake/1 (9).webp')">
+            <img src="assets/aniversrrycake/1 (9).webp" alt="">
+            <p>Love Silhouette Cake</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Love Silhouette Cake',899,'assets/aniversrrycake/1 (9).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Dark Fantasy Premium','899','assets/aniversrrycake/1 (1).avif')">
+            <img src="assets/aniversrrycake/1 (1).avif" alt="">
+            <p>Dark Fantasy Premium</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Dark Fantasy Premium',899,'assets/aniversrrycake/1 (1).avif')">+ Add to Cart</button>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <h2><img src="logo.png" alt="" width="110px"></h2>
+            <p>Delicious Bakery</p>
+            <small>SINCE 1962</small>
+        </div>
+        <div class="footer-column">
+            <h4>QUICK LINKS</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">Refund Policy</a>
+        </div>
+        <div class="footer-column">
+            <h4>JOIN US</h4>
+            <a href="#">Careers</a>
+        </div>
+        <div class="footer-column">
+            <h4>MORE..</h4>
+            <a href="aboutus.html">About Us</a>
+            <a href="#">E Books</a>
+            <a href="#">Defence Bakery</a>
+            <a href="#">Outlets</a>
+            <a href="#">Blogs</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.facebook.com/"><img src="links/facebook.png" width="20px"></a>
+            <a href="https://www.instagram.com/"><img src="links/instagram.png" width="20px"></a>
+            <a href="https://www.twitter.com/"><img src="links/twitter.png" width="20px"></a>
+            <a href="https://www.linkedin.com/"><img src="links/linkedin.png" width="20px"></a>
+        </div>
+    </div>
+</footer>
+
+<script src="cart.js"></script>
+</body>
+</html>

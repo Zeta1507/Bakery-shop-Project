@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies — Delicious Bakery</title>
+    <link rel="stylesheet" href="mothersdaycake.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <img id="modal-img" src="" alt="">
+        <h2 id="modal-name"></h2>
+        <div class="modal-price" id="modal-price"></div>
+        <div class="modal-qty-row">
+            <button onclick="document.getElementById('modal-qty').value=Math.max(1,+document.getElementById('modal-qty').value-1)">−</button>
+            <input type="number" id="modal-qty" value="1" min="1" max="99">
+            <button onclick="document.getElementById('modal-qty').value=+document.getElementById('modal-qty').value+1">+</button>
+        </div>
+        <button class="modal-add-btn" onclick="modalAddToCart()">🛒 Add to Cart</button>
+    </div>
+</div>
+
+<nav>
+    <div class="navdiv">
+        <div class="logo"><a href="bakerydemo.html"><img src="logo.png" alt="logo" width="200px"></a></div>
+        <div class="navright">
+            <ul>
+                <li><a href="bakerydemo.html"><img src="homepng.png" alt="" width="30px"></a></li>
+                
+                <li><a href="aboutus.html"><img src="about us.png" alt="" width="30px"></a></li>
+                <li><a href="contact.html"><img src="contact us.png" alt="" width="37px"></a></li>
+            </ul>
+            <div class="login">
+                <a href="login page.html"><img src="loginpng.png" alt="" width="30px"></a>
+            </div>
+            <a href="cart.html" class="cart-nav-btn">
+                <img src="cart.png" width="30px"> <span id="cart-badge" style="display:none">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+
+        <div class="card" onclick="openModal('Nan Khatai Cookie Jar','285','assets/weddingday/Nan_Khatai_Cookies_Jar_be9b8dec-0d17-4b6e-bd5c-e9c29b889b3c.webp')">
+            <img src="assets/weddingday/Nan_Khatai_Cookies_Jar_be9b8dec-0d17-4b6e-bd5c-e9c29b889b3c.webp">
+            <p>Nan Khatai Cookie Jar</p><p><b>₹285</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Nan Khatai Cookie Jar',285,'assets/weddingday/Nan_Khatai_Cookies_Jar_be9b8dec-0d17-4b6e-bd5c-e9c29b889b3c.webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Choco Walnut Cookie Jar','285','assets/weddingday/Choco_Walnut_Cookies_Jar_94f4a599-82f1-41e1-86cb-ff131d64a801.webp')">
+            <img src="assets/weddingday/Choco_Walnut_Cookies_Jar_94f4a599-82f1-41e1-86cb-ff131d64a801.webp">
+            <p>Choco Walnut Cookie Jar</p><p><b>₹285</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Choco Walnut Cookie Jar',285,'assets/weddingday/Choco_Walnut_Cookies_Jar_94f4a599-82f1-41e1-86cb-ff131d64a801.webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Double Choco Chip Cookie Jar','266','assets/weddingday/Double_Choco_Chip_Cookies_Jar_dfe4fcf4-3618-4217-b451-4c2f44e86640.webp')">
+            <img src="assets/weddingday/Double_Choco_Chip_Cookies_Jar_dfe4fcf4-3618-4217-b451-4c2f44e86640.webp">
+            <p>Double Choco Chip Cookie Jar</p><p><b>₹266</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Double Choco Chip Cookie Jar',266,'assets/weddingday/Double_Choco_Chip_Cookies_Jar_dfe4fcf4-3618-4217-b451-4c2f44e86640.webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Ginger Cookie Jar','285','assets/weddingday/Ginger_Cookies_Jar_429f3917-033d-4db3-a399-e039ff60445d.webp')">
+            <img src="assets/weddingday/Ginger_Cookies_Jar_429f3917-033d-4db3-a399-e039ff60445d.webp">
+            <p>Ginger Cookie Jar</p><p><b>₹285</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Ginger Cookie Jar',285,'assets/weddingday/Ginger_Cookies_Jar_429f3917-033d-4db3-a399-e039ff60445d.webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Zero Sugar Wheat Cookie Jar','304','assets/weddingday/No_Added_Sugar_Wheat_Cookie_Jar_d8d19a60-61e3-488d-bf8d-13dfa51e4320.webp')">
+            <img src="assets/weddingday/No_Added_Sugar_Wheat_Cookie_Jar_d8d19a60-61e3-488d-bf8d-13dfa51e4320.webp">
+            <p>Zero Sugar Wheat Cookie Jar</p><p><b>₹304</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Zero Sugar Wheat Cookie Jar',304,'assets/weddingday/No_Added_Sugar_Wheat_Cookie_Jar_d8d19a60-61e3-488d-bf8d-13dfa51e4320.webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Jeera Cookie Jar','390','assets/weddingday/Jeera_Cookies_Jar_4b5bccfd-9124-4fa1-825a-f850f2698ce3.webp')">
+            <img src="assets/weddingday/Jeera_Cookies_Jar_4b5bccfd-9124-4fa1-825a-f850f2698ce3.webp">
+            <p>Jeera Cookie Jar</p><p><b>₹390</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Jeera Cookie Jar',390,'assets/weddingday/Jeera_Cookies_Jar_4b5bccfd-9124-4fa1-825a-f850f2698ce3.webp')">+ Add to Cart</button>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <h2><img src="logo.png" alt="" width="110px"></h2>
+            <p>Delicious Bakery</p>
+            <small>SINCE 1962</small>
+        </div>
+        <div class="footer-column">
+            <h4>QUICK LINKS</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">Refund Policy</a>
+        </div>
+        <div class="footer-column">
+            <h4>JOIN US</h4>
+            <a href="#">Careers</a>
+        </div>
+        <div class="footer-column">
+            <h4>MORE..</h4>
+            <a href="aboutus.html">About Us</a>
+            <a href="#">E Books</a>
+            <a href="#">Defence Bakery</a>
+            <a href="#">Outlets</a>
+            <a href="#">Blogs</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.facebook.com/"><img src="links/facebook.png" width="20px"></a>
+            <a href="https://www.instagram.com/"><img src="links/instagram.png" width="20px"></a>
+            <a href="https://www.twitter.com/"><img src="links/twitter.png" width="20px"></a>
+            <a href="https://www.linkedin.com/"><img src="links/linkedin.png" width="20px"></a>
+        </div>
+    </div>
+</footer>
+
+<script src="cart.js"></script>
+</body>
+</html>

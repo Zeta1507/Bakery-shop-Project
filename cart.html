@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart — Delicious Bakery</title>
+    <link rel="stylesheet" href="bakeryproject.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<nav>
+    <div class="navdiv">
+        <div class="logo"><a href="bakerydemo.html"><img src="logo.png" alt="logo" width="200px"></a></div>
+        <div class="navright">
+            <ul>
+                <li><a href="bakerydemo.html"><img src="homepng.png" width="30px"></a></li>
+                
+                <li><a href="aboutus.html"><img src="about us.png" width="30px"></a></li>
+                <li><a href="contact.html"><img src="contact us.png" width="37px"></a></li>
+            </ul>
+            <div class="login">
+                <a href="login page.html"><img src="loginpng.png" width="30px"></a>
+            </div>
+            <a href="cart.html" class="cart-nav-btn">
+                <img src="cart.png" width="30px"> <span id="cart-badge" style="display:none">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="cart-page">
+        <h1>🛒 Your Cart</h1>
+        <div id="cart-items-container"></div>
+
+        <div class="cart-summary" id="cart-summary" style="display:none">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span>₹50</span>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span id="grand-total">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="alert('Order placed! Thank you 🎉')">Proceed to Checkout</button>
+            <a href="bakerydemo.html" class="continue-link">← Continue Shopping</a>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <h2><img src="logo.png" alt="" width="110px"></h2>
+            <p>Delicious Bakery</p>
+            <small>SINCE 1962</small>
+        </div>
+        <div class="footer-column">
+            <h4>QUICK LINKS</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">Refund Policy</a>
+        </div>
+        <div class="footer-column">
+            <h4>JOIN US</h4>
+            <a href="#">Careers</a>
+        </div>
+        <div class="footer-column">
+            <h4>MORE..</h4>
+            <a href="aboutus.html">About Us</a>
+            <a href="#">E Books</a>
+            <a href="#">Defence Bakery</a>
+            <a href="#">Outlets</a>
+            <a href="#">Blogs</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.facebook.com/"><img src="links/facebook.png" width="20px"></a>
+            <a href="https://www.instagram.com/"><img src="links/instagram.png" width="20px"></a>
+            <a href="https://www.twitter.com/"><img src="links/twitter.png" width="20px"></a>
+            <a href="https://www.linkedin.com/"><img src="links/linkedin.png" width="20px"></a>
+        </div>
+    </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+function renderCart() {
+    let cart = getCart();
+    let container = document.getElementById('cart-items-container');
+    let summary = document.getElementById('cart-summary');
+
+    if (cart.length === 0) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                <div class="empty-icon">🧁</div>
+                <h2>Your cart is empty!</h2>
+                <p>Looks like you haven't added anything yet.</p>
+                <a href="bakerydemo.html" class="shop-btn">Start Shopping</a>
+            </div>`;
+        summary.style.display = 'none';
+        return;
+    }
+
+    summary.style.display = 'block';
+    let subtotal = 0;
+    container.innerHTML = '';
+
+    cart.forEach((item, index) => {
+        subtotal += item.price * item.qty;
+        let div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+            <img src="${item.img}" alt="${item.name}" onerror="this.src='logo.png'">
+            <div class="item-details">
+                <h3>${item.name}</h3>
+                <p class="item-price">₹${item.price} each</p>
+            </div>
+            <div class="qty-controls">
+                <button onclick="changeQty(${index}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="changeQty(${index}, 1)">+</button>
+            </div>
+            <div class="item-total">₹${item.price * item.qty}</div>
+            <button class="remove-btn" onclick="removeItem(${index})">✕</button>
+        `;
+        container.appendChild(div);
+    });
+
+    document.getElementById('subtotal').textContent = '₹' + subtotal;
+    document.getElementById('grand-total').textContent = '₹' + (subtotal + 50);
+}
+
+function changeQty(index, delta) {
+    let cart = getCart();
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) cart.splice(index, 1);
+    saveCart(cart);
+    renderCart();
+}
+
+function removeItem(index) {
+    let cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+    renderCart();
+}
+
+renderCart();
+</script>
+</body>
+</html>

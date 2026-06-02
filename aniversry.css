@@ -1,0 +1,145 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #F7D8D0;
+    font-family: Arial, sans-serif;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}
+
+nav{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 8px 15px;
+    background-image: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+}
+
+.navdiv{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo{ font-size: 45px; }
+
+.navright{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+ul{ display: flex; }
+
+li{
+    list-style: none;
+    margin: 20px;
+}
+
+li img{
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+li img:hover{ box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+
+.login img{
+    width: 40px;
+    padding: 5px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.login img:hover{ box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+
+.container{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 40px;
+    justify-items: center;
+}
+
+.card{
+    width: 250px;
+    background-color: white;
+    border-radius: 15px;
+    padding: 10px;
+    text-align: center;
+    align-items: center;
+    transition: 0.3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.card:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card p{
+    margin-top: 5px;
+    font-size: 16px;
+}
+
+.add-btn {
+    margin-top: auto;
+    padding: 8px 12px;
+    background: #b65a3a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background: #8f4328;
+}
+
+.footer{
+    background: #f3f3f3;
+    padding: 40px 60px;
+}
+
+.footer-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.footer-logo p{ font-style: italic; }
+.footer-logo small{ color: gray; }
+
+.footer-column{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-column h4{ margin-bottom: 10px; }
+.footer-column a:hover{ text-decoration: underline; }
+
+.footer-social{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}

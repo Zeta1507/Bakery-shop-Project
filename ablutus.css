@@ -1,0 +1,178 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #F7D8D0;
+}
+nav a{
+    color: gold
+}
+
+a{
+    color: black;
+    text-decoration: none;
+}
+
+nav{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 8px 15px;
+    background-image: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+    font-family: 'Poppins', sans-serif;
+}
+
+.navdiv{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo{
+    font-size: 50px;
+    cursor: pointer;
+}
+
+.navright{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+ul{
+    display: flex;
+}
+
+li{
+    list-style: none;
+    margin: 20px;
+    cursor: pointer;
+}
+li img {
+    transition: 0.1s;
+    border-radius: 50%;
+}
+
+li img:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.login{
+    border: 0px solid black;
+    border-radius: 10px
+    cursor: pointer;
+    color: white;
+}
+.login img {
+    transition: 0.1s;
+    border-radius: 50%;
+    padding: 5px;
+    width: 40px;
+}
+.login img:hover{
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.about-container{
+    width: 80%;
+    margin: 60px auto;
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.about-container h1{
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #c71d6f;
+}
+
+.about-container h2{
+    margin-top: 30px;
+    margin-bottom: 10px;
+    color: #d09693;
+    font-size: 28px;
+}
+
+.about-container p{
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #333;
+}
+
+.about-list{
+    margin-left: 20px;
+    margin-top: 10px;
+    display: block;
+}
+
+.about-list li{
+    margin-bottom: 10px;
+    font-size: 18px;
+    list-style: disc;
+}
+
+.about-list li::marker{
+    color: #c71d6f;
+}
+.footer {
+    background: #f3f3f3;
+    padding: 40px 60px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-logo h2 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.footer-logo p {
+    font-style: italic;
+}
+
+.footer-logo small {
+    color: gray;
+}
+
+/* Columns */
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-column h4 {
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: black;
+    font-size: 14px;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+}
+.footer-social {
+    display: flex;
+    gap: 20px;
+    font-size: 18px;
+    align-items: center;
+}
+
+.footer-social i {
+    cursor: pointer;
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desserts — Delicious Bakery</title>
+    <link rel="stylesheet" href="fathersday.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <img id="modal-img" src="" alt="">
+        <h2 id="modal-name"></h2>
+        <div class="modal-price" id="modal-price"></div>
+        <div class="modal-qty-row">
+            <button onclick="document.getElementById('modal-qty').value=Math.max(1,+document.getElementById('modal-qty').value-1)">−</button>
+            <input type="number" id="modal-qty" value="1" min="1" max="99">
+            <button onclick="document.getElementById('modal-qty').value=+document.getElementById('modal-qty').value+1">+</button>
+        </div>
+        <button class="modal-add-btn" onclick="modalAddToCart()">🛒 Add to Cart</button>
+    </div>
+</div>
+
+<nav>
+    <div class="navdiv">
+        <div class="logo"><a href="bakerydemo.html"><img src="logo.png" alt="logo" width="200px"></a></div>
+        <div class="navright">
+            <ul>
+                <li><a href="bakerydemo.html"><img src="homepng.png" width="30px"></a></li>
+                <li><a href="services.html"><img src="setting.png" width="30px"></a></li>
+                <li><a href="aboutus.html"><img src="about us.png" width="30px"></a></li>
+                <li><a href="contact.html"><img src="contact us.png" width="37px"></a></li>
+            </ul>
+            <div class="login">
+                <a href="login page.html"><img src="loginpng.png" width="30px"></a>
+            </div>
+            <a href="cart.html" class="cart-nav-btn">
+                <img src="cart.png" width="30px"> <span id="cart-badge" style="display:none">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+
+        <div class="card" onclick="openModal('Baked Blueberry Cheesecake Slice','499','desert/desert (1).webp')">
+            <img src="desert/desert (1).webp">
+            <p>Baked Blueberry Cheesecake Slice</p><p><b>₹499</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Baked Blueberry Cheesecake Slice',499,'desert/desert (1).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Banofee Pie','670','desert/desert (2).webp')">
+            <img src="desert/desert (2).webp">
+            <p>Banofee Pie</p><p><b>₹670</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Banofee Pie',670,'desert/desert (2).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('St. Sebastian Cheesecake','670','desert/desert (3).webp')">
+            <img src="desert/desert (3).webp">
+            <p>St. Sebastian Cheesecake</p><p><b>₹670</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('St. Sebastian Cheesecake',670,'desert/desert (3).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Blueberry Cheesecake Cold Set','999','desert/desert (4).webp')">
+            <img src="desert/desert (4).webp">
+            <p>Blueberry Cheesecake Cold Set</p><p><b>₹999</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Blueberry Cheesecake Cold Set',999,'desert/desert (4).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Brownie Chocolate Pudding Jar','899','desert/desert (5).webp')">
+            <img src="desert/desert (5).webp">
+            <p>Brownie Chocolate Pudding Jar</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Brownie Chocolate Pudding Jar',899,'desert/desert (5).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Chocolate Mousse Cup','899','desert/desert (6).webp')">
+            <img src="desert/desert (6).webp">
+            <p>Chocolate Mousse Cup</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Chocolate Mousse Cup',899,'desert/desert (6).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Eclairs Pack of 2','899','desert/desert (7).webp')">
+            <img src="desert/desert (7).webp">
+            <p>Eclairs (Pack of 2)</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Eclairs Pack of 2',899,'desert/desert (7).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Italian Tiramisu Cup','899','desert/desert (8).webp')">
+            <img src="desert/desert (8).webp">
+            <p>Italian Tiramisu Cup</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Italian Tiramisu Cup',899,'desert/desert (8).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Maritozzi Cream Bun','899','desert/desert (9).webp')">
+            <img src="desert/desert (9).webp">
+            <p>Maritozzi Cream Bun</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Maritozzi Cream Bun',899,'desert/desert (9).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Salted Caramel Brownie','899','desert/desert (10).webp')">
+            <img src="desert/desert (10).webp">
+            <p>Salted Caramel Brownie</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Salted Caramel Brownie',899,'desert/desert (10).webp')">+ Add to Cart</button>
+        </div>
+
+        <div class="card" onclick="openModal('Sugar Doughnut Pack of 2','899','desert/desert (11).webp')">
+            <img src="desert/desert (11).webp">
+            <p>Sugar Doughnut (Pack of 2)</p><p><b>₹899</b></p>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart('Sugar Doughnut Pack of 2',899,'desert/desert (11).webp')">+ Add to Cart</button>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <h2><img src="logo.png" width="110px"></h2>
+            <p>Delicious Bakery</p>
+            <small>SINCE 1962</small>
+        </div>
+        <div class="footer-column">
+            <h4>QUICK LINKS</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">Refund Policy</a>
+        </div>
+        <div class="footer-column">
+            <h4>JOIN US</h4>
+            <a href="#">Careers</a>
+        </div>
+        <div class="footer-column">
+            <h4>MORE..</h4>
+            <a href="aboutus.html">About Us</a>
+            <a href="#">E Books</a>
+            <a href="#">Defence Bakery</a>
+            <a href="#">Outlets</a>
+            <a href="#">Blogs</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.facebook.com/"><img src="links/facebook.png" width="20px"></a>
+            <a href="https://www.instagram.com/"><img src="links/instagram.png" width="20px"></a>
+            <a href="https://www.twitter.com/"><img src="links/twitter.png" width="20px"></a>
+            <a href="https://www.linkedin.com/"><img src="links/linkedin.png" width="20px"></a>
+        </div>
+    </div>
+</footer>
+
+<script src="cart.js"></script>
+</body>
+</html>
